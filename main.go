@@ -29,5 +29,15 @@ func main() {
 
 	cpu := tpu.NewTPU()
 	copy(cpu.Memory[:], program)
+
+	cpu.Memory[0x60] = 10
+	cpu.Memory[0x61] = '+'
+	cpu.Memory[0x62] = 20
+
+	fmt.Printf("Program size: %d\n", len(program))
+	fmt.Printf("Memory[0:16]: % X\n", cpu.Memory[:16])
+
 	cpu.Run()
+
+	fmt.Printf("Generated: % X\n", cpu.Memory[0x40:0x4B])
 }

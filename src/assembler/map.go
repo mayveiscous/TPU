@@ -53,6 +53,16 @@ func LOADM(args []string, labels map[string]uint8) []uint8 {
 	return []uint8{isa.OP_LOADM, parseReg(args[0]), parseNum(args[1])}
 }
 
+func LOADI(args []string, labels map[string]uint8) []uint8 {
+	regA, regB := resolveReg(args)
+	return []uint8{isa.OP_LOADI, isa.PackRegs(regA, regB)}
+}
+
+func STOREI(args []string, labels map[string]uint8) []uint8 {
+	regA, regB := resolveReg(args)
+	return []uint8{isa.OP_STOREI, isa.PackRegs(regA, regB)}
+}
+
 func STORE(args []string, labels map[string]uint8) []uint8 {
 	return []uint8{isa.OP_STORE, parseReg(args[0]), parseNum(args[1])}
 }

@@ -36,6 +36,8 @@ var opcodeTable = map[uint8]OpcodeHandler{
 	isa.OP_CALL:  CALL,
 	isa.OP_STORE: STORE,
 	isa.OP_LOADM: LOADM,
+	isa.OP_LOADI: LOADI,
+	isa.OP_STOREI: STOREI,
 	isa.OP_RET:   RET,
 	isa.OP_INC:   INC,
 	isa.OP_DEC:   DEC,
@@ -85,15 +87,9 @@ func (cpu *TPU) validateSingle(reg uint8) {
 	}
 }
 
-// main run loop
 func (cpu *TPU) Run() {
 	cpu.running = true
 
-	// execute commands
-	cmds := isa.Commands
-	ExecuteCommands(cmds, cpu)
-
-	// execute opcode
 	for cpu.running {
 		opcode := cpu.Memory[cpu.pc]
 		cpu.pc++

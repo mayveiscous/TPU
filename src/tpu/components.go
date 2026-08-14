@@ -59,11 +59,12 @@ func MOV(cpu *TPU) {
 func CMP(cpu *TPU) {
 	regA, regB := cpu.decodeRegs()
 
-	cpu.zero = cpu.registers[regA] == cpu.registers[regB]
-	result := cpu.registers[regA] > cpu.registers[regB]
+	a := cpu.registers[regA]
+	b := cpu.registers[regB]
 
-	cpu.greater = result
-	cpu.less = !result
+	cpu.zero = a == b
+	cpu.greater = a > b
+	cpu.less = a < b
 }
 
 func JMP(cpu *TPU) {
@@ -138,15 +139,17 @@ func PRINT(cpu *TPU) {
 }
 
 func CALL(cpu *TPU) {
-	address := cpu.fetch()
+	addr := cpu.fetch()
+
 	cpu.Memory[cpu.sp] = cpu.pc
 	cpu.sp--
-	cpu.pc = address
+
+	cpu.pc = addr
 }
 
 func RET(cpu *TPU) {
-	cpu.pc = cpu.Memory[cpu.sp]
 	cpu.sp++
+	cpu.pc = cpu.Memory[cpu.sp]
 }
 
 func LOADM(cpu *TPU) {
@@ -165,6 +168,18 @@ func STORE(cpu *TPU) {
 	cpu.validateSingle(reg)
 
 	cpu.Memory[addr] = cpu.registers[reg]
+}
+
+func LOADI(cpu *TPU) {
+	regA, regB := cpu.decodeRegs()
+
+	cpu.registers[regA] = cpu.Memory[cpu.registers[regB]]
+}
+
+func STOREI(cpu *TPU) {
+	regA, regB := cpu.decodeRegs()
+
+	cpu.Memory[cpu.registers[regB]] = cpu.registers[regA]
 }
 
 func INC(cpu *TPU) {

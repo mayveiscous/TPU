@@ -1,0 +1,11 @@
+LOAD R0 1
+CALL foo
+HALT
+
+foo:
+    CALL bar
+    RET
+
+bar:
+    PRINT R0
+    RET

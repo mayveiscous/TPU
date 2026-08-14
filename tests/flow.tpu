@@ -1,0 +1,11 @@
+LOAD R0 3
+
+loop:
+    PRINT R0
+    DEC R0
+
+    LOAD R1 0
+    CMP R0 R1
+    JNZ loop
+
+HALT

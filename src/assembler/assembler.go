@@ -50,6 +50,8 @@ var Instructions = map[string]InstructionDef{
 	"RET":   {isa.OP_RET, 1, RET},
 	"STORE": {isa.OP_STORE, 3, STORE},
 	"LOADM": {isa.OP_LOADM, 3, LOADM},
+	"LOADI": {isa.OP_LOADI, 3, LOADI},
+	"STOREI": {isa.OP_STOREI, 3, STOREI},
 	"INC":   {isa.OP_INC, 2, INC},
 	"DEC":   {isa.OP_DEC, 2, DEC},
 	"JG":    {isa.OP_JG, 2, JG},
